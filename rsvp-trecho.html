@@ -1,0 +1,54 @@
+<!-- =====================================================
+     SEÇÃO RSVP — cole isso no seu index.html
+     no lugar do formulário atual
+     ===================================================== -->
+
+<section id="rsvp">
+
+  <!-- FORMULÁRIO -->
+  <form id="rsvpForm" onsubmit="return false;">
+
+    <!-- Nome -->
+    <div class="campo">
+      <label for="gN">Seu nome completo</label>
+      <input type="text" id="gN" placeholder="Como você prefere ser chamado(a)" />
+    </div>
+
+    <!-- Idade -->
+    <div class="campo">
+      <label for="gI">Sua idade</label>
+      <input type="number" id="gI" placeholder="Ex: 28" min="0" max="120" />
+    </div>
+
+    <!-- Confirmação geral -->
+    <div class="campo">
+      <label for="gA">Você vai comparecer?</label>
+      <select id="gA">
+        <option value="">Selecione uma opção</option>
+        <option value="sim">✓ Sim, estarei lá!</option>
+        <option value="nao">✗ Não poderei comparecer</option>
+      </select>
+    </div>
+
+    <!-- Recepção -->
+    <div class="campo">
+      <label>
+        <input type="checkbox" id="recepcao-sim" onchange="toggleRecepcao()" />
+        Também quero confirmar presença na recepção
+      </label>
+      <small id="vagas-disponiveis" style="display:block; margin-top:4px;"></small>
+    </div>
+
+    <button type="button" onclick="doRSVP()">Confirmar presença</button>
+
+  </form>
+
+  <!-- MENSAGEM DE SUCESSO (oculta até enviar) -->
+  <div id="rsvpOk" style="display:none; text-align:center;">
+    <p></p>
+  </div>
+
+</section>
+
+<!-- Firebase — cole antes do </body> -->
+<script type="module" src="rsvp-firebase.js"></script>
